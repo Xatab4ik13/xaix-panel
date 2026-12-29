@@ -13,8 +13,12 @@ from zipfile import ZipFile
 
 
 BASE = Path("/opt/haix-panel")
+SCREENSHOTS = "75bf72191ea5b6c3d6530c287e643df2edf2eca3"
+PUBLIC_ASSETS = "2ab9f1dba8b9fe3196171dacd6e84beb32d33a64"
 ANCHORS = {"api/src/lib/playback-service.ts", "api/src/lib/playback-viewers.ts"}
 FEATURE = "api/src/lib/playback-assets.ts"
+PUBLIC_IP = "api/src/lib/playback-public-ip.ts"
+GATE_MARKER = "xaix-guest-gate-v2"
 
 
 def check(ok, message):
@@ -35,8 +39,12 @@ def digest(data):
 
 
 def prepare(archive, old):
-    files = json.loads(archive.read("manifest.json"))["files"]
-    check(ANCHORS | {FEATURE} <= set(files), "В архиве нет обязательных файлов.")
+    manifest = json.loads(archive.read("manifest.json"))
+    check(manifest["base"] in (SCREENSHOTS, PUBLIC_ASSETS), "Неизвестная базовая версия.")
+    hotfix = manifest["base"] == PUBLIC_ASSETS
+    files = manifest["files"]
+    required = ANCHORS | {FEATURE, PUBLIC_IP}
+    check(required <= set(files), "В архиве нет обязательных файлов.")
     overlay = {}
     states = set()
     for name, hashes in files.items():
@@ -52,8 +60,11 @@ def prepare(archive, old):
         check(digest(data) == after, "Ошибка контрольной суммы " + name)
         states.add(actual == after)
         overlay[name] = data
-    check(FEATURE in overlay and "api/src/lib/playback-viewers.ts" in overlay,
-          "Неполное обновление плеера.")
+    if hotfix:
+        check(GATE_MARKER.encode() in overlay.get(FEATURE, b""), "Нет исправления гостевого подключения.")
+    else:
+        check(FEATURE in overlay and "api/src/lib/playback-viewers.ts" in overlay,
+              "Неполное обновление плеера.")
     check(len(states) == 1, "Часть файлов уже обновлена. Проверь текущий релиз.")
     return {} if True in states else overlay
 
@@ -111,8 +122,12 @@ def health(release):
 
 
 def verify(release, log):
-    run(log, *compose(release), "exec", "-T", "api", "test", "-s",
-        "/app/dist/src/lib/playback-assets.js")
+    # Check the running image on both first install and an idempotent rerun.
+    compiled = "/app/dist/src/lib/playback-assets.js"
+    if GATE_MARKER.encode() in (release / FEATURE).read_bytes():
+        run(log, *compose(release), "exec", "-T", "api", "grep", "-Fq", GATE_MARKER, compiled)
+    else:
+        run(log, *compose(release), "exec", "-T", "api", "test", "-s", compiled)
     health(release)
 
 

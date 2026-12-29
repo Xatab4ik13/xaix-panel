@@ -15,24 +15,41 @@ export function allowsAsset(url: URL, sites: ReadonlySet<string>, assets: Readon
     (url.port === "" || sites.has(url.origin) || assets.has(url.origin));
 }
 
-// Playwright route handlers only see the first URL in a redirect chain. Check
-// every main document request, including 30x, before Chromium sends it.
-export async function guardPlaybackNavigation(cdp: CDPSession, sites: ReadonlySet<string>) {
+// Chromium 147 can lose the proxy challenge when two Fetch sessions intercept
+// navigation. Let one session own both routing (including redirects) and auth.
+const realm = "xaix-guest-gate-v2";
+export async function guardPlaybackNavigation(
+  cdp: CDPSession, sites: ReadonlySet<string>, assets: ReadonlySet<string>,
+  gate: PlaybackAssetGate, active: () => boolean,
+) {
   const { frameTree } = await cdp.send("Page.getFrameTree");
   const main = frameTree.frame.id;
+  const answered = new Set<string>();
+  cdp.on("Fetch.authRequired", ({ requestId, authChallenge: challenge }) => {
+    const local = active() && challenge.source === "Proxy" &&
+      challenge.origin === gate.proxy.server && challenge.scheme.toLowerCase() === "basic" &&
+      challenge.realm === realm && !answered.has(requestId);
+    if (local) answered.add(requestId);
+    void cdp.send("Fetch.continueWithAuth", {
+      requestId,
+      authChallengeResponse: local
+        ? { response: "ProvideCredentials", username: gate.proxy.username, password: gate.proxy.password }
+        : { response: "CancelAuth" },
+    }).catch(() => undefined);
+  });
   cdp.on("Fetch.requestPaused", event => {
     const { requestId } = event;
     let allow = false;
     try {
       const url = new URL(event.request.url);
-      allow = event.frameId !== main ||
-        (url.protocol === "https:" && !url.username && !url.password && sites.has(url.origin));
+      const mainDocument = event.resourceType === "Document" && event.frameId === main;
+      allow = active() && allowsAsset(url, sites, assets) && (!mainDocument || sites.has(url.origin));
     } catch { /* Reject malformed navigation. */ }
     const result = allow ? cdp.send("Fetch.continueRequest", { requestId })
       : cdp.send("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" });
     void result.catch(() => undefined); // A closing tab cancels pending requests.
   });
-  await cdp.send("Fetch.enable", { patterns: [{ resourceType: "Document", requestStage: "Request" }] });
+  await cdp.send("Fetch.enable", { handleAuthRequests: true, patterns: [{ urlPattern: "*", requestStage: "Request" }] });
 }
 
 function basic(user: string, password: string) {
@@ -110,7 +127,8 @@ export async function openPlaybackAssetGate(
   async function handle(req: IncomingMessage, socket: Socket, head: Buffer) {
     socket.setTimeout(15_000);
     if (req.headers["proxy-authorization"] !== expected) {
-      socket.end('HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="playback"\r\nConnection: close\r\n\r\n');
+      socket.end('HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="' + realm +
+        '"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n');
       return;
     }
     const target = new URL("https://" + req.url);

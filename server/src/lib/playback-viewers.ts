@@ -335,7 +335,9 @@ export class PlaybackViewerPool {
         entry.gate = await openPlaybackAssetGate(this.allowed, this.assets, upstream);
         if (!this.entryCurrent(entry, epoch)) return;
       }
-      const proxy = entry.gate?.proxy ?? upstream;
+      // For the local gate, only our CDP handler may answer its challenge.
+      // Playwright's general HTTP credentials could also be offered to a site.
+      const proxy = entry.gate ? { server: entry.gate.proxy.server } : upstream;
       entry.context = await entry.browser.newContext({
         viewport: this.options.viewport ?? { width: 800, height: 600 }, serviceWorkers: "block", acceptDownloads: false,
         ...(proxy ? { proxy: { ...proxy, bypass: "<-loopback>" } } : {}),
@@ -344,14 +346,12 @@ export class PlaybackViewerPool {
       const context = entry.context;
       await this.options.beforeNavigate?.(context, entry.id);
       if (!this.entryCurrent(entry, epoch)) return;
-      await context.route("**/*", async route => {
+      if (!publicAssets) await context.route("**/*", async route => {
         let allowed = false;
         try {
           const request = route.request(), parsed = permittedUrl(request.url());
           const mainNavigation = request.isNavigationRequest() && request.frame().parentFrame() === null;
-          allowed = mainNavigation ? this.allowed.has(parsed.origin)
-            : publicAssets ? allowsAsset(parsed, this.allowed, this.assets)
-            : this.allowed.has(parsed.origin) || this.assets.has(parsed.origin);
+          allowed = this.allowed.has(parsed.origin) || (!mainNavigation && this.assets.has(parsed.origin));
         } catch { /* Invalid schemes and unsupported requests are denied. */ }
         if (allowed && this.current(epoch)) await route.continue().catch(() => undefined);
         else await route.abort("blockedbyclient").catch(() => undefined);
@@ -376,7 +376,10 @@ export class PlaybackViewerPool {
       page.on("crash", () => { void this.fail(entry, "Страница плеера завершилась с ошибкой", epoch); });
       page.on("close", () => { if (this.current(epoch) && entry.state !== "failed") void this.fail(entry, "Страница плеера закрыта", epoch); });
       const cdp = await context.newCDPSession(page);
-      if (publicAssets) await guardPlaybackNavigation(cdp, this.allowed);
+      if (publicAssets) {
+        if (!entry.gate || !this.entryCurrent(entry, epoch)) return;
+        await guardPlaybackNavigation(cdp, this.allowed, this.assets, entry.gate, () => this.entryCurrent(entry, epoch));
+      }
       await cdp.send("Network.enable");
       await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
       cdp.on("Network.loadingFinished", event => {

@@ -10,9 +10,14 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-BASE = "75bf72191ea5b6c3d6530c287e643df2edf2eca3"
-ANCHORS = {"server/src/lib/playback-viewers.ts", "server/src/lib/playback-service.ts"}
+BASES = {
+    "screenshots": "75bf72191ea5b6c3d6530c287e643df2edf2eca3",
+    "public-assets": "2ab9f1dba8b9fe3196171dacd6e84beb32d33a64",
+}
+ANCHORS = {"server/src/lib/playback-viewers.ts", "server/src/lib/playback-service.ts",
+           "server/src/lib/playback-public-ip.ts"}
 FEATURE = "server/src/lib/playback-assets.ts"
+GATE_MARKER = b"xaix-guest-gate-v2"
 
 
 def git(*args):
@@ -25,6 +30,8 @@ def digest(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", choices=BASES, default="screenshots",
+                        help="Version already installed on the server (default: screenshots)")
     parser.add_argument("-o", "--output", type=Path, required=True)
     parser.add_argument("files", nargs="+", help="Changed server/src/lib/*.ts files")
     args = parser.parse_args()
@@ -33,7 +40,9 @@ def main():
     selected = {name.replace("\\", "/") for name in args.files}
     if FEATURE not in selected:
         parser.error(f"Missing {FEATURE}")
-    tracked = set(git("ls-tree", "-r", "--name-only", BASE, "--", "server/src/lib").decode().splitlines())
+    base = BASES[args.base]
+    hotfix = args.base == "public-assets"
+    tracked = set(git("ls-tree", "-r", "--name-only", base, "--", "server/src/lib").decode().splitlines())
     files = {}
     payload = {}
     for name in sorted(selected | ANCHORS):
@@ -42,7 +51,7 @@ def main():
         source = ROOT / name
         if source.resolve(strict=True) != source or source.is_symlink():
             parser.error(f"Invalid source path {name}")
-        before = digest(git("cat-file", "blob", f"{BASE}:{name}")) if name in tracked else None
+        before = digest(git("cat-file", "blob", f"{base}:{name}")) if name in tracked else None
         data = source.read_bytes()
         after = digest(data)
         target = "api/" + name[len("server/"):]
@@ -51,9 +60,11 @@ def main():
             if name not in selected:
                 parser.error(f"Changed file missing from arguments: {name}")
             payload[target] = data
-    if "api/src/lib/playback-viewers.ts" not in payload:
+    if hotfix and GATE_MARKER not in payload.get("api/src/lib/playback-assets.ts", b""):
+        parser.error("The updated playback-assets.ts must contain the xaix-guest-gate-v2 marker")
+    if not hotfix and "api/src/lib/playback-viewers.ts" not in payload:
         parser.error("The updated playback viewer is required")
-    payload["manifest.json"] = json.dumps(dict(base=BASE, files=files), indent=2).encode()
+    payload["manifest.json"] = json.dumps(dict(base=base, files=files), indent=2).encode()
     for filename in ("__main__.py", "README.md"):
         payload[filename] = (HERE / filename).read_bytes()
     # Fixed member times and order make repeated builds deterministic.

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash, X509Certificate } from "node:crypto";
 import { once } from "node:events";
-import { access, mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { createServer as httpServer } from "node:http";
 import { createServer as httpsServer } from "node:https";
 import { connect, type Server } from "node:net";
@@ -41,13 +41,10 @@ async function listen(server: Server) {
 test("guest loads public CSS, JS, fetch and video without granting navigation or private access", {
   timeout: 45_000,
 }, async t => {
-  const executablePath = process.env.CHROMIUM_PATH || chromium.executablePath();
+  // Use the same default headless shell as the server. Chromium 147 full and
+  // headless shell handle competing auth interceptors differently.
+  const executablePath = process.env.CHROMIUM_PATH || undefined;
   const required = process.env.REQUIRE_BROWSER_TESTS === "1";
-  try { await access(executablePath); }
-  catch (error) {
-    if (required) throw error;
-    return t.skip("Install Chromium or set CHROMIUM_PATH");
-  }
   const tls = await fixtureCertificate().catch(error => {
     if (required || error.code !== "ENOENT" || error.path !== "openssl") throw error;
   });
@@ -59,9 +56,11 @@ test("guest loads public CSS, JS, fetch and video without granting navigation or
   // local HTTPS server. Neither authority is ever used as a network destination.
   const site = "https://1.1.1.1", cdn = "https://8.8.8.8";
   const requests: string[] = [], tunnels: string[] = [];
+  let siteReceivedAuth = false;
   const upstreamAuth = "Basic " + Buffer.from("test:fixture").toString("base64");
   const fixture = httpsServer(tls, (req, res) => {
     requests.push(`${req.headers.host}${req.url}`);
+    if (req.headers.authorization || req.headers["proxy-authorization"]) siteReceivedAuth = true;
     res.setHeader("Access-Control-Allow-Origin", site);
     res.setHeader("Cache-Control", "no-store");
     switch (req.url) {
@@ -84,6 +83,8 @@ test("guest loads public CSS, JS, fetch and video without granting navigation or
             document.body.append(video);
           })();`);
       case "/source": return res.end(`${cdn}/clip.webm`);
+      case "/need-auth":
+        return res.writeHead(401, { "WWW-Authenticate": 'Basic realm="xaix-guest-gate-v2"' }).end();
       case "/clip.webm":
         return res.writeHead(200, { "Content-Type": "video/webm", "Content-Length": demoMedia.length }).end(demoMedia);
       case "/redirect-private":
@@ -121,18 +122,32 @@ test("guest loads public CSS, JS, fetch and video without granting navigation or
   });
   const proxyPort = await listen(upstream);
   const pages: Page[] = [];
+  let launchError: unknown;
   const pool = new PlaybackViewerPool({
     allowedOrigins: [site], publicAssets: true, sampleIntervalMs: 300, navigationTimeoutMs: 10_000,
     assetOrigins: [`https://127.0.0.1:${port}`], // Explicit ports still require a public IP.
     proxies: [{ server: `http://127.0.0.1:${proxyPort}`, username: "test", password: "fixture" }],
-    launch: options => chromium.launch({ ...options, executablePath,
-      args: [...(options.args ?? []), "--disable-background-networking", `--ignore-certificate-errors-spki-list=${pin}`] }),
+    launch: async options => {
+      try {
+        return await chromium.launch({ ...options, executablePath,
+          args: [...(options.args ?? []), "--disable-background-networking", `--ignore-certificate-errors-spki-list=${pin}`] });
+      } catch (error) {
+        launchError = error;
+        throw error;
+      }
+    },
     beforeNavigate: async context => { context.once("page", page => pages.push(page)); },
   });
   t.after(() => pool.close());
   pool.start({ url: `${site}/watch`, count: 1 });
   const deadline = Date.now() + 20_000;
   while (Date.now() < deadline && !pool.state().playing && !pool.state().failed) await delay(200);
+  if (launchError) {
+    if (!required && !executablePath && /executable doesn't exist/i.test(String(launchError))) {
+      return t.skip("Install the Playwright headless shell or set CHROMIUM_PATH");
+    }
+    throw launchError;
+  }
   assert.equal(pool.state().playing, 1, JSON.stringify({ errors: pool.state().errors, requests, tunnels }));
   assert.ok(pool.state().framesDecoded > 0);
   for (const path of ["player.css", "player.js", "source", "redirect-private", "clip.webm", "events"]) {
@@ -142,6 +157,9 @@ test("guest loads public CSS, JS, fetch and video without granting navigation or
   assert.ok(!tunnels.some(host => host.startsWith("127.")));
 
   const [page] = pages;
+  assert.equal(await page.evaluate(async () => (await fetch("/need-auth")).status), 401);
+  assert.equal(requests.filter(path => path.endsWith("/need-auth")).length, 1);
+  assert.equal(siteReceivedAuth, false, "the destination must never get either proxy credential");
   for (const url of [`${site}/redirect-page`, `${cdn}/forbidden`]) {
     await page.goto(url, { timeout: 4000 }).catch(() => undefined);
     assert.ok(!page.url().startsWith(cdn));
