@@ -1,6 +1,7 @@
 import { chromium, type Browser, type BrowserContext, type LaunchOptions, type Page } from "playwright-core";
 import { readFileSync, statSync } from "node:fs";
 import { BrowserPool } from "./runtime.js";
+import { allowsAsset, guardPlaybackNavigation, openPlaybackAssetGate, type PlaybackAssetGate } from "./playback-assets.js";
 import { PlaybackScreenshots, type ScreenshotInfo, type ScreenshotResponse } from "./playback-screenshots.js";
 import { CLOSED_PROXY, parseProxyConfig, type BotProxy } from "./proxies.js";
 
@@ -24,6 +25,7 @@ export type PlaybackState = {
 };
 export type PlaybackOptions = {
   screenshots?: boolean;
+  publicAssets?: boolean;
   allowedOrigins?: string[]; assetOrigins?: string[]; maxSessions?: number; perBrowser?: number;
   managedOrigins?: ReadonlySet<string>;
   concurrency?: number; sampleIntervalMs?: number; navigationTimeoutMs?: number;
@@ -39,6 +41,7 @@ export type MediaSample = {
   width?: number; height?: number;
 };
 type Entry = {
+  gate?: PlaybackAssetGate;
   id: number; state: "queued" | "opening" | "opened" | "failed";
   browser?: Browser; context?: BrowserContext; page?: Page; media?: MediaSample;
   playing: boolean; sampleErrors: number; pageReady?: boolean; failure?: Failure;
@@ -278,10 +281,12 @@ export class PlaybackViewerPool {
     this.displayUrl = url.origin + url.pathname;
     this.startedAt = Date.now(); this.endedAt = 0; this.sampledAt = null; this.lastSampleAt = 0;
     this.networkBytes = this.framesDecoded = this.framesDropped = 0; this.errors = [];
+    const publicAssets = this.options.publicAssets === true && url.protocol === "https:";
     const launch = this.options.launch ?? (launchOptions => chromium.launch(launchOptions));
     const pool = this.pool = new BrowserPool(Math.ceil(this.maxSessions / this.perBrowser), this.perBrowser, () => launch({
-      headless: true, timeout: this.navigationTimeout, args: ["--mute-audio"],
-      ...(this.proxies ? { proxy: { ...CLOSED_PROXY } } : {}),
+      headless: true, timeout: this.navigationTimeout,
+      args: ["--mute-audio", ...(publicAssets ? ["--disable-quic", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"] : [])],
+      ...(this.proxies || publicAssets ? { proxy: { ...CLOSED_PROXY } } : {}),
       ...(this.options.executablePath ? { executablePath: this.options.executablePath } : {}),
     }), ids => {
       if (epoch !== this.epoch) return;
@@ -291,7 +296,7 @@ export class PlaybackViewerPool {
     this.work = Promise.all(Array.from({ length: this.concurrency }, async () => {
       while (epoch === this.epoch && this.running) {
         const entry = this.entries[next++]; if (!entry) break;
-        await this.open(entry, url.href, pool, epoch);
+        await this.open(entry, url.href, pool, epoch, publicAssets);
       }
     })).then(() => {
       if (epoch === this.epoch && this.running) this.operation = null;
@@ -306,7 +311,8 @@ export class PlaybackViewerPool {
   private entryCurrent(entry: Entry, epoch: number) { return this.current(epoch) && entry.state !== "failed"; }
   private async release(entry: Entry, pool = this.pool) {
     const context = entry.context; entry.context = undefined; entry.page = undefined; entry.playing = false;
-    await context?.close().catch(() => undefined);
+    const gate = entry.gate; entry.gate = undefined;
+    await Promise.all([context?.close().catch(() => undefined), gate?.close()]);
     if (entry.browser) pool?.release(entry.id, entry.browser);
     entry.browser = undefined;
   }
@@ -318,15 +324,21 @@ export class PlaybackViewerPool {
     await this.release(entry);
   }
 
-  private async open(entry: Entry, url: string, pool: BrowserPool, epoch: number) {
+  private async open(entry: Entry, url: string, pool: BrowserPool, epoch: number, publicAssets: boolean) {
     entry.state = "opening";
     let failure: Failure = "Не удалось подготовить плеер";
     try {
       entry.browser = await pool.acquire(entry.id);
       if (!this.entryCurrent(entry, epoch)) return;
+      const upstream = this.proxies?.[entry.id - 1];
+      if (publicAssets) {
+        entry.gate = await openPlaybackAssetGate(this.allowed, this.assets, upstream);
+        if (!this.entryCurrent(entry, epoch)) return;
+      }
+      const proxy = entry.gate?.proxy ?? upstream;
       entry.context = await entry.browser.newContext({
         viewport: this.options.viewport ?? { width: 800, height: 600 }, serviceWorkers: "block", acceptDownloads: false,
-        ...(this.proxies ? { proxy: { ...this.proxies[entry.id - 1], bypass: "<-loopback>" } } : {}),
+        ...(proxy ? { proxy: { ...proxy, bypass: "<-loopback>" } } : {}),
       });
       if (!this.entryCurrent(entry, epoch)) return;
       const context = entry.context;
@@ -337,7 +349,9 @@ export class PlaybackViewerPool {
         try {
           const request = route.request(), parsed = permittedUrl(request.url());
           const mainNavigation = request.isNavigationRequest() && request.frame().parentFrame() === null;
-          allowed = this.allowed.has(parsed.origin) || (!mainNavigation && this.assets.has(parsed.origin));
+          allowed = mainNavigation ? this.allowed.has(parsed.origin)
+            : publicAssets ? allowsAsset(parsed, this.allowed, this.assets)
+            : this.allowed.has(parsed.origin) || this.assets.has(parsed.origin);
         } catch { /* Invalid schemes and unsupported requests are denied. */ }
         if (allowed && this.current(epoch)) await route.continue().catch(() => undefined);
         else await route.abort("blockedbyclient").catch(() => undefined);
@@ -346,8 +360,10 @@ export class PlaybackViewerPool {
         try {
           const parsed = new URL(socket.url());
           parsed.protocol = parsed.protocol === "wss:" ? "https:" : parsed.protocol === "ws:" ? "http:" : parsed.protocol;
-          const origin = permittedUrl(parsed.href).origin;
-          if (this.current(epoch) && (this.allowed.has(origin) || this.assets.has(origin))) { socket.connectToServer(); return; }
+          const target = permittedUrl(parsed.href);
+          const allowed = publicAssets ? allowsAsset(target, this.allowed, this.assets)
+            : this.allowed.has(target.origin) || this.assets.has(target.origin);
+          if (this.current(epoch) && allowed) { socket.connectToServer(); return; }
         } catch { /* Block unsupported WebSocket origins. */ }
         void socket.close({ code: 1008, reason: "Origin not allowed" });
       });
@@ -360,6 +376,7 @@ export class PlaybackViewerPool {
       page.on("crash", () => { void this.fail(entry, "Страница плеера завершилась с ошибкой", epoch); });
       page.on("close", () => { if (this.current(epoch) && entry.state !== "failed") void this.fail(entry, "Страница плеера закрыта", epoch); });
       const cdp = await context.newCDPSession(page);
+      if (publicAssets) await guardPlaybackNavigation(cdp, this.allowed);
       await cdp.send("Network.enable");
       await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
       cdp.on("Network.loadingFinished", event => {

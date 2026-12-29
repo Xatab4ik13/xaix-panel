@@ -58,6 +58,7 @@ export const playbackProxies = new PlaybackProxySettings(process.env.PLAYBACK_PR
 const localMaximum = envInt("PLAYBACK_MAX_SESSIONS", 100, 1, 100);
 const local = new PlaybackViewerPool({
   screenshots: !workersFile,
+  publicAssets: !workersFile && (process.env.PLAYBACK_PUBLIC_ASSETS ?? "1").trim() === "1",
   managedOrigins: workersFile ? undefined : playbackOrigins.allowed,
   assetOrigins: (process.env.PLAYBACK_ASSET_ORIGINS ?? "").split(",").map(value => value.trim()).filter(Boolean),
   maxSessions: localMaximum,
