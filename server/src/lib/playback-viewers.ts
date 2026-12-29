@@ -1,7 +1,9 @@
 import { chromium, type Browser, type BrowserContext, type LaunchOptions, type Page } from "playwright-core";
 import { readFileSync, statSync } from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
 import { BrowserPool } from "./runtime.js";
 import { allowsAsset, guardPlaybackNavigation, openPlaybackAssetGate, type PlaybackAssetGate } from "./playback-assets.js";
+import { acceptPlaybackCookies } from "./playback-cookies.js";
 import { PlaybackScreenshots, type ScreenshotInfo, type ScreenshotResponse } from "./playback-screenshots.js";
 import { CLOSED_PROXY, parseProxyConfig, type BotProxy } from "./proxies.js";
 
@@ -26,6 +28,7 @@ export type PlaybackState = {
 export type PlaybackOptions = {
   screenshots?: boolean;
   publicAssets?: boolean;
+  cookieConsent?: boolean;
   allowedOrigins?: string[]; assetOrigins?: string[]; maxSessions?: number; perBrowser?: number;
   managedOrigins?: ReadonlySet<string>;
   concurrency?: number; sampleIntervalMs?: number; navigationTimeoutMs?: number;
@@ -42,6 +45,7 @@ export type MediaSample = {
 };
 type Entry = {
   gate?: PlaybackAssetGate;
+  cookieWatch?: AbortController;
   id: number; state: "queued" | "opening" | "opened" | "failed";
   browser?: Browser; context?: BrowserContext; page?: Page; media?: MediaSample;
   playing: boolean; sampleErrors: number; pageReady?: boolean; failure?: Failure;
@@ -198,6 +202,20 @@ export class PlaybackViewerPool {
       this.current(epoch) && entry.page === page && (kind === "error" || entry.state !== "failed"));
   }
 
+  private async watchCookies(entry: Entry, page: Page, epoch: number) {
+    const watch = new AbortController();
+    entry.cookieWatch = watch;
+    const clicked = await acceptPlaybackCookies(page, this.allowed, watch.signal, this.navigationTimeout);
+    if (clicked && this.screenshots) {
+      // Let the banner fade out without holding up the player.
+      await delay(300, undefined, { signal: watch.signal, ref: false }).catch(() => undefined);
+      if (this.entryCurrent(entry, epoch) && entry.lastManualAt === undefined) {
+        await this.capture(entry, "entry", epoch);
+      }
+    }
+    entry.cookieWatch = undefined;
+  }
+
   async screenshot(runId: string, botId: number, refresh: boolean): Promise<ScreenshotResponse> {
     const shots = this.screenshots;
     if (!shots || !shots.matches(runId)) throw new PlaybackError(409, "Запуск изменился. Обнови список гостей.");
@@ -310,6 +328,7 @@ export class PlaybackViewerPool {
   private current(epoch: number) { return epoch === this.epoch && this.running; }
   private entryCurrent(entry: Entry, epoch: number) { return this.current(epoch) && entry.state !== "failed"; }
   private async release(entry: Entry, pool = this.pool) {
+    entry.cookieWatch?.abort();
     const context = entry.context; entry.context = undefined; entry.page = undefined; entry.playing = false;
     const gate = entry.gate; entry.gate = undefined;
     await Promise.all([context?.close().catch(() => undefined), gate?.close()]);
@@ -319,6 +338,7 @@ export class PlaybackViewerPool {
   private async fail(entry: Entry, message: Failure, epoch: number) {
     if (!this.current(epoch) || entry.state === "failed") return;
     entry.state = "failed"; entry.playing = false; entry.failure = message;
+    entry.cookieWatch?.abort();
     if (this.errors.length < 20) this.errors.push(`Плеер ${entry.id}: ${message}`);
     if (this.screenshots) await this.capture(entry, "error", epoch);
     await this.release(entry);
@@ -392,6 +412,7 @@ export class PlaybackViewerPool {
       entry.pageReady = true;
       if (this.screenshots) await this.capture(entry, "entry", epoch);
       if (!this.entryCurrent(entry, epoch)) return;
+      if (this.options.cookieConsent) void this.watchCookies(entry, page, epoch);
       failure = "Видео не появилось на странице";
       await page.locator("video").first().waitFor({ state: "visible", timeout: this.navigationTimeout });
       failure = "Не удалось запустить видео";

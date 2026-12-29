@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import test from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import type { Browser, PageScreenshotOptions } from "playwright-core";
+import type { Browser, Page, PageScreenshotOptions } from "playwright-core";
+import { PlaybackScreenshots } from "../src/lib/playback-screenshots.js";
 import { PlaybackError, PlaybackViewerPool } from "../src/lib/playback-viewers.js";
 
 const origin = "https://owned.test";
@@ -111,6 +112,24 @@ test("the view exposes metadata only, reads are passive and refresh replaces jus
   assert.deepEqual(pool.screenshotState().items.find(row => row.botId === 1),
     { botId: 1, kind: "manual", capturedAt: manual.capturedAt });
   assert.deepEqual(pages.map(page => page.captures.length), [2, 1]);
+});
+
+test("a late cookie refresh can replace only the entry frame", async () => {
+  const shots = new PlaybackScreenshots(new Set([origin]));
+  const page = new TestPage();
+  await page.goto(url);
+  shots.reset(true);
+  const capture = (kind: "entry" | "manual" | "error") =>
+    shots.capture(page as unknown as Page, 1, kind, () => true);
+  assert.ok(await capture("entry"));
+  assert.ok(await capture("entry"));
+  assert.equal(shots.read(1)?.jpegBase64, jpeg("frame-2").toString("base64"));
+  for (const kind of ["manual", "error"] as const) {
+    assert.ok(await capture(kind));
+    const previous = shots.read(1);
+    assert.equal(await capture("entry"), false);
+    assert.deepEqual(shots.read(1), previous);
+  }
 });
 
 test("missing video saves a final image before teardown; stop keeps it until the next run", async t => {

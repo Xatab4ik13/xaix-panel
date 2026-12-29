@@ -13,11 +13,17 @@ ROOT = HERE.parents[1]
 BASES = {
     "screenshots": "75bf72191ea5b6c3d6530c287e643df2edf2eca3",
     "public-assets": "2ab9f1dba8b9fe3196171dacd6e84beb32d33a64",
+    "guest-gate-v2": "8b964cf2bf1ee094d53e748b1491b74d66d6c05d",
 }
-ANCHORS = {"server/src/lib/playback-viewers.ts", "server/src/lib/playback-service.ts",
-           "server/src/lib/playback-public-ip.ts"}
 FEATURE = "server/src/lib/playback-assets.ts"
+PUBLIC_IP = "server/src/lib/playback-public-ip.ts"
+VIEWERS = "server/src/lib/playback-viewers.ts"
+ANCHORS = {VIEWERS, "server/src/lib/playback-service.ts"}
+COOKIES = "server/src/lib/playback-cookies.ts"
+COOKIE_MODULES = ANCHORS | {COOKIES, "server/src/lib/playback-screenshots.ts"}
 GATE_MARKER = b"xaix-guest-gate-v2"
+COOKIE_MARKER = b"xaix-cookie-consent-v1"
+COOKIE_IMPORT = b"./playback-cookies.js"
 
 
 def git(*args):
@@ -26,6 +32,10 @@ def git(*args):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def api_path(name):
+    return "api/" + name[len("server/"):]
 
 
 def main():
@@ -38,14 +48,16 @@ def main():
     if args.output.suffix != ".zip" or args.output.is_symlink():
         parser.error("Use a .zip output file")
     selected = {name.replace("\\", "/") for name in args.files}
-    if FEATURE not in selected:
-        parser.error(f"Missing {FEATURE}")
     base = BASES[args.base]
     hotfix = args.base == "public-assets"
+    cookies = args.base == "guest-gate-v2"
+    required = COOKIE_MODULES if cookies else {FEATURE}
+    if required - selected:
+        parser.error("Missing " + ", ".join(sorted(required - selected)))
     tracked = set(git("ls-tree", "-r", "--name-only", base, "--", "server/src/lib").decode().splitlines())
     files = {}
-    payload = {}
-    for name in sorted(selected | ANCHORS):
+    changed = {}
+    for name in sorted(selected | ANCHORS | {FEATURE, PUBLIC_IP}):
         if not re.fullmatch(r"server/src/lib/[a-zA-Z0-9_-]+\.ts", name):
             parser.error(f"Invalid source path {name}")
         source = ROOT / name
@@ -54,16 +66,27 @@ def main():
         before = digest(git("cat-file", "blob", f"{base}:{name}")) if name in tracked else None
         data = source.read_bytes()
         after = digest(data)
-        target = "api/" + name[len("server/"):]
-        files[target] = dict(before=before, after=after)
+        files[api_path(name)] = dict(before=before, after=after)
         if before != after:
             if name not in selected:
                 parser.error(f"Changed file missing from arguments: {name}")
-            payload[target] = data
-    if hotfix and GATE_MARKER not in payload.get("api/src/lib/playback-assets.ts", b""):
+            changed[name] = data
+    if hotfix and GATE_MARKER not in changed.get(FEATURE, b""):
         parser.error("The updated playback-assets.ts must contain the xaix-guest-gate-v2 marker")
-    if not hotfix and "api/src/lib/playback-viewers.ts" not in payload:
+    if not hotfix and VIEWERS not in changed:
         parser.error("The updated playback viewer is required")
+    viewer = changed.get(VIEWERS, b"")
+    if cookies or COOKIES in selected or COOKIE_IMPORT in viewer:
+        missing = COOKIE_MODULES - changed.keys()
+        if missing:
+            parser.error("Missing cookie update changes in " + ", ".join(sorted(missing)))
+        if COOKIE_MARKER not in changed[COOKIES]:
+            parser.error("The cookie consent module and its xaix-cookie-consent-v1 marker are required")
+        if COOKIE_IMPORT not in viewer:
+            parser.error("The updated playback viewer must import playback-cookies.js")
+    if cookies and {FEATURE, PUBLIC_IP} & changed.keys():
+        parser.error("The cookie update requires unchanged playback-assets.ts and playback-public-ip.ts")
+    payload = {api_path(name): data for name, data in changed.items()}
     payload["manifest.json"] = json.dumps(dict(base=base, files=files), indent=2).encode()
     for filename in ("__main__.py", "README.md"):
         payload[filename] = (HERE / filename).read_bytes()

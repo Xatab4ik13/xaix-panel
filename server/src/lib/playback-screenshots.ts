@@ -63,7 +63,8 @@ export class PlaybackScreenshots {
       if (!jpeg?.length || jpeg.length > byteLimit || run !== this.runId || !current() ||
           page.isClosed() || page.url() !== address || !this.allowed.has(url.origin)) return false;
       const previous = this.frames.get(botId);
-      if (previous?.info.kind === "error" || (kind === "entry" && previous)) return false;
+      // A post-consent frame may refresh the initial view, never a manual or error capture.
+      if (previous?.info.kind === "error" || (kind === "entry" && previous?.info.kind === "manual")) return false;
       const capturedAt = new Date().toISOString();
       this.frames.set(botId, { info: { botId, kind, capturedAt }, jpeg, origin: url.origin });
       return true;

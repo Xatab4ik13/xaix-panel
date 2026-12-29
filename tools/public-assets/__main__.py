@@ -1,4 +1,4 @@
-"""Install the XAIX public asset update on a managed Linux deployment."""
+"""Install the XAIX guest playback update on a managed Linux deployment."""
 import hashlib
 import json
 import os
@@ -15,10 +15,16 @@ from zipfile import ZipFile
 BASE = Path("/opt/haix-panel")
 SCREENSHOTS = "75bf72191ea5b6c3d6530c287e643df2edf2eca3"
 PUBLIC_ASSETS = "2ab9f1dba8b9fe3196171dacd6e84beb32d33a64"
-ANCHORS = {"api/src/lib/playback-service.ts", "api/src/lib/playback-viewers.ts"}
+GUEST_GATE_V2 = "8b964cf2bf1ee094d53e748b1491b74d66d6c05d"
+VIEWERS = "api/src/lib/playback-viewers.ts"
+ANCHORS = {"api/src/lib/playback-service.ts", VIEWERS}
 FEATURE = "api/src/lib/playback-assets.ts"
 PUBLIC_IP = "api/src/lib/playback-public-ip.ts"
+COOKIES = "api/src/lib/playback-cookies.ts"
+COOKIE_MODULES = ANCHORS | {COOKIES, "api/src/lib/playback-screenshots.ts"}
 GATE_MARKER = "xaix-guest-gate-v2"
+COOKIE_MARKER = "xaix-cookie-consent-v1"
+COOKIE_IMPORT = "./playback-cookies.js"
 
 
 def check(ok, message):
@@ -40,8 +46,9 @@ def digest(data):
 
 def prepare(archive, old):
     manifest = json.loads(archive.read("manifest.json"))
-    check(manifest["base"] in (SCREENSHOTS, PUBLIC_ASSETS), "Неизвестная базовая версия.")
+    check(manifest["base"] in (SCREENSHOTS, PUBLIC_ASSETS, GUEST_GATE_V2), "Неизвестная базовая версия.")
     hotfix = manifest["base"] == PUBLIC_ASSETS
+    cookies = manifest["base"] == GUEST_GATE_V2
     files = manifest["files"]
     required = ANCHORS | {FEATURE, PUBLIC_IP}
     check(required <= set(files), "В архиве нет обязательных файлов.")
@@ -60,11 +67,15 @@ def prepare(archive, old):
         check(digest(data) == after, "Ошибка контрольной суммы " + name)
         states.add(actual == after)
         overlay[name] = data
-    if hotfix:
+    if cookies:
+        check(FEATURE not in overlay and PUBLIC_IP not in overlay, "Изменены модули гостевого подключения.")
+    elif hotfix:
         check(GATE_MARKER.encode() in overlay.get(FEATURE, b""), "Нет исправления гостевого подключения.")
     else:
-        check(FEATURE in overlay and "api/src/lib/playback-viewers.ts" in overlay,
-              "Неполное обновление плеера.")
+        check(FEATURE in overlay and VIEWERS in overlay, "Неполное обновление плеера.")
+    if cookies or COOKIES in files or COOKIE_IMPORT.encode() in overlay.get(VIEWERS, b""):
+        check(COOKIE_MODULES <= overlay.keys() and COOKIE_MARKER.encode() in overlay[COOKIES]
+              and COOKIE_IMPORT.encode() in overlay[VIEWERS], "Неполное обновление согласия на cookies.")
     check(len(states) == 1, "Часть файлов уже обновлена. Проверь текущий релиз.")
     return {} if True in states else overlay
 
@@ -128,6 +139,10 @@ def verify(release, log):
         run(log, *compose(release), "exec", "-T", "api", "grep", "-Fq", GATE_MARKER, compiled)
     else:
         run(log, *compose(release), "exec", "-T", "api", "test", "-s", compiled)
+    if (release / COOKIES).is_file():
+        grep = [*compose(release), "exec", "-T", "api", "grep", "-Fq"]
+        run(log, *grep, COOKIE_MARKER, "/app/dist/src/lib/playback-cookies.js")
+        run(log, *grep, COOKIE_IMPORT, "/app/dist/src/lib/playback-viewers.js")
     health(release)
 
 
