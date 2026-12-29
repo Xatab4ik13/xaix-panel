@@ -1,0 +1,19 @@
+services:
+  playback-worker:
+    build: .
+    init: true
+    restart: unless-stopped
+    command: ["node", "dist/scripts/playback-worker.js"]
+    env_file: .env.worker
+    environment:
+      PLAYBACK_WORKER_HOST: 0.0.0.0
+      PLAYBACK_WORKER_PORT: "4200"
+      PLAYBACK_WORKER_STATE_FILE: /data/worker-state.json
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - playback-worker-state:/data
+    shm_size: "1gb"
+    stop_grace_period: 60s
+volumes:
+  playback-worker-state:

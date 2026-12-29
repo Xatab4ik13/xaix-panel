@@ -1,0 +1,6 @@
+## Project rules
+- Backend lives in `server/` (Fastify + PostgreSQL, Docker) and runs on the owner's own server; the frontend in `src/` talks to it over HTTP. Why: the owner self-hosts.
+- `server/` is excluded from the frontend lint/typecheck and has its own package.json. Why: separate runtime (Node), separate deploy.
+- Bots run in headless browsers via Playwright (Node, `playwright-core` pinned to the Docker image version) inside `server/`: `src/adapter/browser-session.ts` finds the login form and chat input heuristically (per-host selector overrides in setting `selectors`), `src/manager.ts` owns join queue, reconnect, reader election. The adapter never bypasses captchas or anti-bot checks; it reports them as bot errors. Why: one link works for any streamer without per-platform code.
+- Frontend stores (`src/lib/store.ts` createStore) sync with `server/` when `VITE_API_URL` is set (login gate in `AuthGate`, bearer token); without it they stay in localStorage. Why: preview works without a server; production uses the self-hosted backend.
+- Root `Dockerfile` builds the frontend with `NITRO_PRESET=node-server` and runs it on Node (port 3000). Why: frontend-only hosting on Timeweb Apps.

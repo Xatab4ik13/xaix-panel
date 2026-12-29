@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+
+proxies.json
+playback-proxies.json
+.env.worker
+playback-workers.json
+.local/

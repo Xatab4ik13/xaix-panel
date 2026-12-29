@@ -1,0 +1,11 @@
+node_modules
+server/node_modules
+.git
+.output
+.local
+.env
+.env.local
+server/.env
+server/proxies.json
+server/playback-proxies.json
+*.log

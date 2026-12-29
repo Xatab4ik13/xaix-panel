@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-24T09:54:21.769Z",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "cpuQuota": null,
+  "scope": "Owned local stack: PostgreSQL, main API, Vite panel server, lab, local proxy fixtures, Chromium and measurement process. AI disabled.",
+  "limitations": [
+    "Synthetic viewers send heartbeats and do not decode video. This is not a 1000-browser test.",
+    "CPU 100% means one fully busy core. PSS accounts for shared memory where /proc permits it; summed RSS can double-count shared pages.",
+    "Memory peaks are maxima of one-second samples. CPU sampling may omit short-lived processes between samples.",
+    "Short development-environment measurement; not a sustained capacity guarantee or a measurement of public proxy traffic."
+  ],
+  "stages": [
+    {
+      "name": "idle",
+      "seconds": 15.6,
+      "samples": 15,
+      "syntheticViewers": 0,
+      "onlineBrowserBots": 0,
+      "syntheticCounter": {
+        "min": 0,
+        "max": 0
+      },
+      "cpuPercentOfOneCore": 12.2,
+      "peakSumRssMiB": 901.1,
+      "peakPssMiB": 729.3,
+      "peakProcesses": 14
+    },
+    {
+      "name": "1000 synthetic viewers",
+      "seconds": 16,
+      "samples": 15,
+      "syntheticViewers": 1000,
+      "onlineBrowserBots": 0,
+      "syntheticCounter": {
+        "min": 1000,
+        "max": 1000
+      },
+      "cpuPercentOfOneCore": 42.8,
+      "peakSumRssMiB": 1063.4,
+      "peakPssMiB": 899.4,
+      "peakProcesses": 13
+    },
+    {
+      "name": "1000 synthetic viewers and 2 Chromium accounts",
+      "seconds": 15.4,
+      "samples": 15,
+      "syntheticViewers": 1000,
+      "onlineBrowserBots": 2,
+      "syntheticCounter": {
+        "min": 1000,
+        "max": 1000
+      },
+      "cpuPercentOfOneCore": 71.7,
+      "peakSumRssMiB": 1701.9,
+      "peakPssMiB": 1214.1,
+      "peakProcesses": 22
+    }
+  ],
+  "final": {
+    "syntheticViewers": 0,
+    "contexts": 0,
+    "browsers": 0
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "recordedOn": "2026-12-27",
+  "measurementCompleted": false,
+  "host": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "availableParallelism": 9,
+    "memoryMiB": 9967.2,
+    "cpuQuota": null
+  },
+  "profile": {
+    "delivery": "rolling HLS, MPEG-TS segments, no-store, fresh URL per sequence",
+    "codec": "H.264",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "targetBitrateMbps": 3,
+    "audio": false,
+    "segmentSeconds": 2,
+    "fixtureSeconds": 60,
+    "encodedMediaBitrateMbps": 3.119095466666667,
+    "player": "hls.js 1.7.5",
+    "adaptiveQuality": false
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "plannedCounts": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "stages": [
+    {
+      "requested": 0,
+      "seconds": 10.1,
+      "samples": 10,
+      "opened": 0,
+      "failed": 0,
+      "browsers": 0,
+      "playing": {
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "cpuPercentOfOneCore": 2,
+      "peakPssMiB": 144.3,
+      "peakSumRssMiB": 143.6,
+      "peakProcesses": 2,
+      "receivedBytes": 0,
+      "receivedMbps": 0,
+      "droppedFrames": 0,
+      "mediaBytesOffered": 0,
+      "errors": [],
+      "measurementCompleted": true,
+      "presentedFrames": 0,
+      "meanPresentedFpsPerRequestedPlayer": 0,
+      "capacityPassed": null,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": false,
+        "capacityPassed": null,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": true,
+          "observationsAvailable": true,
+          "allPlayersOpened": true,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": false,
+          "meanPresentedFpsAtLeast28_5": false,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": null,
+          "meanPresentedFpsPerRequestedPlayer": 0,
+          "droppedFrameFraction": null,
+          "fpsBasis": "previously recorded, potentially rounded FPS"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      }
+    },
+    {
+      "requested": 10,
+      "seconds": 60.8,
+      "samples": 59,
+      "opened": 10,
+      "failed": 0,
+      "browsers": 1,
+      "playing": {
+        "min": 10,
+        "max": 10,
+        "mean": 10
+      },
+      "cpuPercentOfOneCore": 260.2,
+      "peakPssMiB": 1864.1,
+      "peakSumRssMiB": 3100.2,
+      "peakProcesses": 17,
+      "receivedBytes": 238272432,
+      "receivedMbps": 31.36,
+      "droppedFrames": 4936,
+      "mediaBytesOffered": 238866032,
+      "errors": [],
+      "measurementCompleted": true,
+      "presentedFrames": 13298,
+      "meanPresentedFpsPerRequestedPlayer": 21.88,
+      "capacityPassed": false,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": true,
+        "capacityPassed": false,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": true,
+          "observationsAvailable": true,
+          "allPlayersOpened": true,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": true,
+          "meanPresentedFpsAtLeast28_5": false,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": 1,
+          "meanPresentedFpsPerRequestedPlayer": 21.88,
+          "droppedFrameFraction": 0.2707030821542174,
+          "fpsBasis": "previously recorded, potentially rounded FPS"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      }
+    },
+    {
+      "requested": 25,
+      "seconds": 60.6,
+      "samples": 55,
+      "opened": 25,
+      "failed": 0,
+      "browsers": 3,
+      "playing": {
+        "min": 25,
+        "max": 25,
+        "mean": 25
+      },
+      "cpuPercentOfOneCore": 674.7,
+      "peakPssMiB": 4370.2,
+      "peakSumRssMiB": 7823.5,
+      "peakProcesses": 42,
+      "receivedBytes": 590251372,
+      "receivedMbps": 77.89,
+      "droppedFrames": 16025,
+      "mediaBytesOffered": 589685312,
+      "errors": [],
+      "measurementCompleted": true,
+      "presentedFrames": 29258,
+      "meanPresentedFpsPerRequestedPlayer": 19.3,
+      "capacityPassed": false,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": true,
+        "capacityPassed": false,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": true,
+          "observationsAvailable": true,
+          "allPlayersOpened": true,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": true,
+          "meanPresentedFpsAtLeast28_5": false,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": 1,
+          "meanPresentedFpsPerRequestedPlayer": 19.3,
+          "droppedFrameFraction": 0.35388556411898503,
+          "fpsBasis": "previously recorded, potentially rounded FPS"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      }
+    },
+    {
+      "requested": 50,
+      "measurementCompleted": false,
+      "phase": "startup",
+      "opened": 33,
+      "lastObservedPlaying": 27,
+      "failed": 0,
+      "samples": 0,
+      "seconds": 0,
+      "observation": "Last startup line before interruption, not the final number of opened sessions.",
+      "presentedFrames": null,
+      "droppedFrames": null,
+      "meanPresentedFpsPerRequestedPlayer": null,
+      "capacityPassed": false,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": true,
+        "capacityPassed": false,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": false,
+          "observationsAvailable": false,
+          "allPlayersOpened": false,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": false,
+          "meanPresentedFpsAtLeast28_5": false,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": null,
+          "meanPresentedFpsPerRequestedPlayer": null,
+          "droppedFrameFraction": null,
+          "fpsBasis": "unavailable"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      }
+    }
+  ],
+  "error": "Interrupted with SIGINT during 50-session stage after severe environment slowdown; process exit code 130. The 100-session stage did not run.",
+  "provenance": "Completed 0/10/25 stage summaries recovered verbatim from execution stdout. Per-second samples and final pool cleanup snapshot were not saved by the initial runner.",
+  "cleanupConfirmedViaPool": false,
+  "processExitCode": 130,
+  "limitations": [
+    "Playback observations are not a third-party viewer count or proof of human attention.",
+    "Silent fixed-quality HLS, repeated 60-second content with discontinuities; no ABR, DRM, ads, remote RTT, audio decoding or proxy cost.",
+    "CPU 100% is one logical core. PSS apportions shared pages; summed RSS double counts them. One-second samples can miss brief peaks.",
+    "A short local measurement and extrapolation do not prove 4-hour stability or capacity on another machine."
+  ],
+  "schemaVersion": 2,
+  "capacityPassed": false,
+  "capacityScope": "Aggregate quality for measured local playback stages, not a per-session or production capacity guarantee",
+  "frameMetric": "Presented/non-dropped frames: delta(totalVideoFrames - droppedVideoFrames); not total decoder work"
+}

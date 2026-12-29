@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-27",
+  "scope": "Owned loopback HLS fixture, two real Chromium contexts, no external sites or paid proxies",
+  "browser": "Chromium Headless Shell 156.0.8078.79",
+  "desktopViewport": {
+    "width": 1200,
+    "height": 800
+  },
+  "mobileViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "ok": true,
+  "before": {
+    "active": 2,
+    "sessions": 2,
+    "uniqueIPs": 1,
+    "ttlMs": 15000,
+    "heartbeatMs": 3000
+  },
+  "media": {
+    "width": 640,
+    "height": 360,
+    "paused": false,
+    "time": 9.4328
+  },
+  "paused": {
+    "active": 1,
+    "sessions": 2,
+    "uniqueIPs": 1,
+    "ttlMs": 15000,
+    "heartbeatMs": 3000
+  },
+  "stopped": {
+    "active": 0,
+    "sessions": 1,
+    "uniqueIPs": 0,
+    "ttlMs": 15000,
+    "heartbeatMs": 3000
+  },
+  "chatLiteralText": true
+}

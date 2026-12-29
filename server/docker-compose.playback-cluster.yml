@@ -1,0 +1,20 @@
+# Optional override for the main coordinator; worker containers run separately.
+services:
+  api:
+    environment:
+      PLAYBACK_WORKERS_FILE: /run/playback-config/playback-workers.json
+      PLAYBACK_PROXY_FILE: /run/playback-proxies.json
+      PLAYBACK_CLUSTER_STATE_FILE: /app/.local/playback-cluster.json
+    volumes:
+      - type: bind
+        source: ./.local/cluster-config
+        target: /run/playback-config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./playback-proxies.json
+        target: /run/playback-proxies.json
+        read_only: true
+        bind:
+          create_host_path: false

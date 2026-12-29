@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-27T14:07:25.279Z",
+  "durationSeconds": 18.698,
+  "scope": "2 worker HTTP endpoints on one host; 4 real Chromium sessions; actual loopback source addresses; no external IPs or 500-session browser load",
+  "active": {
+    "target": 4,
+    "playing": 4,
+    "uniqueIPs": 4,
+    "contexts": 4,
+    "workers": [
+      {
+        "id": "local-1",
+        "assigned": 2,
+        "playing": 2
+      },
+      {
+        "id": "local-2",
+        "assigned": 2,
+        "playing": 2
+      }
+    ],
+    "audience": {
+      "active": 4,
+      "sessions": 4,
+      "uniqueIPs": 4,
+      "ttlMs": 15000,
+      "heartbeatMs": 3000
+    },
+    "observedTargetIPs": [
+      "127.0.0.2",
+      "127.0.0.3",
+      "127.0.0.4",
+      "127.0.0.5"
+    ]
+  },
+  "stopped": {
+    "contexts": 0,
+    "browsers": 0,
+    "audience": {
+      "active": 0,
+      "sessions": 4,
+      "uniqueIPs": 0,
+      "ttlMs": 15000,
+      "heartbeatMs": 3000
+    }
+  },
+  "duplicateIPRejectedBeforeNavigation": true
+}

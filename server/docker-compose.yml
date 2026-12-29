@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bots
+      POSTGRES_PASSWORD: bots
+      POSTGRES_DB: bots
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+  api:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://bots:bots@db:5432/bots
+    depends_on: [db]
+    ports: ["4000:4000"]
+    volumes:
+      - playbackstate:/app/.local
+volumes:
+  pgdata:
+  playbackstate:

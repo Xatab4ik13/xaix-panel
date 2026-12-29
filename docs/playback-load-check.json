@@ -1,0 +1,2696 @@
+{
+  "schemaVersion": 2,
+  "measurementCompleted": false,
+  "cleanupCompleted": true,
+  "checkedAt": "2026-12-27T13:34:24.072Z",
+  "host": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "availableParallelism": 9,
+    "memoryMiB": 9967.2,
+    "effectiveMemoryLimitMiB": 9967.2,
+    "configuredMemoryLimitMiB": null,
+    "cgroupMemoryLimitMiB": null,
+    "cpuQuota": null,
+    "cgroupCpuQuotas": [
+      {
+        "path": "/sys/fs/cgroup",
+        "raw": null,
+        "status": "unavailable",
+        "quotaMicros": null,
+        "periodMicros": null,
+        "cores": null
+      }
+    ],
+    "minimumObservedCpuQuota": null,
+    "cpuQuotaObservationComplete": false
+  },
+  "scope": "Owned loopback HLS source, hls.js pages, real Chromium playback and measurement process. No third-party site, proxies, chat bots or AI.",
+  "profile": {
+    "delivery": "rolling HLS, MPEG-TS segments, no-store, fresh URL per sequence",
+    "codec": "H.264",
+    "quality": "360p",
+    "adaptiveQuality": false,
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "targetBitrateMbps": 0.8,
+    "encodedMediaBitrateMbps": 0.8570042666666667,
+    "audio": false,
+    "segmentSeconds": 2,
+    "fixtureSeconds": 60,
+    "player": "hls.js 1.7.5",
+    "qualityScope": "Requested player profile; actual selection must be observed in the browser",
+    "viewport": {
+      "width": 800,
+      "height": 600
+    },
+    "selectedQuality": "360p"
+  },
+  "stages": [
+    {
+      "requested": 0,
+      "measurementCompleted": true,
+      "phase": "completed",
+      "seconds": 10.1,
+      "samples": 10,
+      "samplesDetail": [
+        {
+          "seconds": 1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 154.8,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 2.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 155.6,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 3.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 164.1,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 4.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 164.3,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 5.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 164.5,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 6.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 164.6,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 7.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 164.6,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 8.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 147.8,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 9.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 147.4,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        },
+        {
+          "seconds": 10.1,
+          "playing": 0,
+          "opened": 0,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 147.6,
+          "networkBytes": 0,
+          "serverActive": 0,
+          "uniqueIPs": 0,
+          "videoSizes": {}
+        }
+      ],
+      "startupSeconds": 0.0000137609999999313,
+      "elapsedSecondsExact": 10.136286472,
+      "opened": 0,
+      "failed": 0,
+      "browsers": 0,
+      "contexts": 0,
+      "playing": {
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "audience": {
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "uniqueIPs": {
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "videoSizes": {},
+      "cpuPercentOfOneCore": 5,
+      "peakPssMiB": 164.6,
+      "peakSumRssMiB": 163.9,
+      "peakProcesses": 2,
+      "receivedBytes": 0,
+      "receivedMbps": 0,
+      "presentedFrames": 0,
+      "droppedFrames": 0,
+      "meanPresentedFpsPerRequestedPlayer": 0,
+      "mediaBytesOffered": 0,
+      "errors": [],
+      "startupPeakPssMiB": 0,
+      "startupPeakSumRssMiB": 0,
+      "capacityPassed": null,
+      "sessionCountPassed": true,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": false,
+        "capacityPassed": null,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": true,
+          "observationsAvailable": true,
+          "allPlayersOpened": true,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": false,
+          "meanPresentedFpsAtLeast28_5": false,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": null,
+          "meanPresentedFpsPerRequestedPlayer": 0,
+          "droppedFrameFraction": null,
+          "fpsBasis": "previously recorded, potentially rounded FPS"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      },
+      "serverActiveAfterStop": 0
+    },
+    {
+      "requested": 10,
+      "measurementCompleted": true,
+      "phase": "completed",
+      "seconds": 60.6,
+      "samples": 59,
+      "samplesDetail": [
+        {
+          "seconds": 1,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 903.3,
+          "networkBytes": 23242516,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 2.1,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 907.7,
+          "networkBytes": 24296788,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 3.1,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 918.4,
+          "networkBytes": 25578478,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 4.1,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 923.6,
+          "networkBytes": 26421400,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 5.1,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 923.1,
+          "networkBytes": 27681110,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 6.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 927.4,
+          "networkBytes": 28556798,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 7.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 936.8,
+          "networkBytes": 29885622,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 8.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 938.7,
+          "networkBytes": 30731536,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 9.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 946.2,
+          "networkBytes": 31980514,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 10.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 952.1,
+          "networkBytes": 32846184,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 11.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 959.8,
+          "networkBytes": 34162020,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 12.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 963.1,
+          "networkBytes": 35005936,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 13.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 978.7,
+          "networkBytes": 36252416,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 14.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 985.7,
+          "networkBytes": 37094758,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 15.4,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1000.8,
+          "networkBytes": 38364040,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 16.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1014.7,
+          "networkBytes": 39200758,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 17.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1024.9,
+          "networkBytes": 40658001,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 18.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1025.4,
+          "networkBytes": 41780929,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 19.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1030.8,
+          "networkBytes": 42901547,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 20.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 977.4,
+          "networkBytes": 44150525,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 21.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 941.4,
+          "networkBytes": 44983177,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 22.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 951.2,
+          "networkBytes": 46315111,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 23.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 963,
+          "networkBytes": 47204711,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 24.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 973.9,
+          "networkBytes": 48448629,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 25.7,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 980.7,
+          "networkBytes": 49277177,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 26.7,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 993,
+          "networkBytes": 50535179,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 27.7,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 998.4,
+          "networkBytes": 51373847,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 28.7,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1002.5,
+          "networkBytes": 52626821,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 29.7,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 999.9,
+          "networkBytes": 53463781,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 30.8,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1010,
+          "networkBytes": 54826139,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 31.8,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1017.3,
+          "networkBytes": 55733647,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 32.8,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1026.4,
+          "networkBytes": 56989393,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 33.8,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1031.8,
+          "networkBytes": 57826557,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 34.8,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1039.9,
+          "networkBytes": 59135931,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 35.9,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1044.2,
+          "networkBytes": 60010491,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 36.9,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1049.3,
+          "networkBytes": 61249897,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 37.9,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1054.8,
+          "networkBytes": 62075437,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 39,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1065.5,
+          "networkBytes": 63378681,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 40,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1071.4,
+          "networkBytes": 64244154,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 41,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1089,
+          "networkBytes": 66221088,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 42.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1090.1,
+          "networkBytes": 66715879,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 43.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1105.8,
+          "networkBytes": 68840225,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 44.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1096.5,
+          "networkBytes": 69712919,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 45.2,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1090.1,
+          "networkBytes": 70986839,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 46.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1095.6,
+          "networkBytes": 71868573,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 47.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1107.8,
+          "networkBytes": 73208223,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 48.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1121.1,
+          "networkBytes": 74065759,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 49.3,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1134.4,
+          "networkBytes": 75331541,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 50.4,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1125.5,
+          "networkBytes": 76183367,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 51.4,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1107.4,
+          "networkBytes": 77465183,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 52.4,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1120.4,
+          "networkBytes": 78310989,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 53.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1131.4,
+          "networkBytes": 79575827,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 54.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1134.1,
+          "networkBytes": 80699115,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 55.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1133.2,
+          "networkBytes": 82063059,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 56.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1144.9,
+          "networkBytes": 83305269,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 57.5,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1152.1,
+          "networkBytes": 84133409,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 58.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1146.5,
+          "networkBytes": 85465343,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 59.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1140.5,
+          "networkBytes": 86354943,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        },
+        {
+          "seconds": 60.6,
+          "playing": 10,
+          "opened": 10,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1149.9,
+          "networkBytes": 87599989,
+          "serverActive": 10,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 10
+          }
+        }
+      ],
+      "startupSeconds": 10.374465977999998,
+      "elapsedSecondsExact": 60.606710466,
+      "opened": 10,
+      "failed": 0,
+      "browsers": 1,
+      "contexts": 10,
+      "playing": {
+        "min": 10,
+        "max": 10,
+        "mean": 10
+      },
+      "audience": {
+        "min": 10,
+        "max": 10,
+        "mean": 10
+      },
+      "uniqueIPs": {
+        "min": 1,
+        "max": 1,
+        "mean": 1
+      },
+      "videoSizes": {
+        "640x360": 10
+      },
+      "cpuPercentOfOneCore": 157.4,
+      "peakPssMiB": 1152.1,
+      "peakSumRssMiB": 2317.8,
+      "peakProcesses": 17,
+      "receivedBytes": 66015749,
+      "receivedMbps": 8.71,
+      "presentedFrames": 18095,
+      "droppedFrames": 145,
+      "meanPresentedFpsPerRequestedPlayer": 29.85642985878797,
+      "mediaBytesOffered": 65510480,
+      "errors": [],
+      "startupPeakPssMiB": 887.7,
+      "startupPeakSumRssMiB": 2081.1,
+      "capacityPassed": true,
+      "sessionCountPassed": true,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": true,
+        "capacityPassed": true,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": true,
+          "observationsAvailable": true,
+          "allPlayersOpened": true,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": true,
+          "meanPresentedFpsAtLeast28_5": true,
+          "droppedFramesAtMost1Percent": true
+        },
+        "measured": {
+          "meanPlayingFraction": 1,
+          "meanPresentedFpsPerRequestedPlayer": 29.85642985878797,
+          "droppedFrameFraction": 0.007949561403508772,
+          "fpsBasis": "frame totals and exact elapsed seconds"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      },
+      "serverActiveAfterStop": 0
+    },
+    {
+      "requested": 25,
+      "measurementCompleted": true,
+      "phase": "completed",
+      "seconds": 60.8,
+      "samples": 56,
+      "samplesDetail": [
+        {
+          "seconds": 1.1,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1850.6,
+          "networkBytes": 60495009,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 2.1,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1868.1,
+          "networkBytes": 63629088,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 3.2,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1875.4,
+          "networkBytes": 66128630,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 4.3,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1888.7,
+          "networkBytes": 69307041,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 5.3,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1903,
+          "networkBytes": 72027188,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 6.4,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1921.5,
+          "networkBytes": 74756508,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 7.5,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1941.3,
+          "networkBytes": 77813847,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 8.6,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1974.3,
+          "networkBytes": 81029432,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 9.6,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1992.4,
+          "networkBytes": 83303503,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 10.7,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2019.5,
+          "networkBytes": 86461834,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 11.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2048.3,
+          "networkBytes": 88628848,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 12.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2076.9,
+          "networkBytes": 92310615,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 13.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2105.9,
+          "networkBytes": 95771610,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 14.9,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2119.9,
+          "networkBytes": 98412055,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 15.9,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2135.8,
+          "networkBytes": 101950413,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 17,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2149.1,
+          "networkBytes": 104567673,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 18,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2119.3,
+          "networkBytes": 107328558,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 19.1,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2056.4,
+          "networkBytes": 110196995,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 20.1,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2018,
+          "networkBytes": 113547353,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 21.2,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1979.7,
+          "networkBytes": 115660791,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 22.2,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 1989.3,
+          "networkBytes": 118826057,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 23.4,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2017,
+          "networkBytes": 121389318,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 24.5,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2058.4,
+          "networkBytes": 122685858,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 25.5,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2095.4,
+          "networkBytes": 129006112,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 26.6,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2108,
+          "networkBytes": 130576453,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 27.6,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2126.5,
+          "networkBytes": 134900384,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 28.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2135.3,
+          "networkBytes": 136169541,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 29.9,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2156.2,
+          "networkBytes": 140304183,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 31,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2168.3,
+          "networkBytes": 142749966,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 32.1,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2191,
+          "networkBytes": 145860935,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 33.3,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2212,
+          "networkBytes": 149179364,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 34.4,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2217.2,
+          "networkBytes": 151050720,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 35.5,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2249.5,
+          "networkBytes": 155953516,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 36.6,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2260.5,
+          "networkBytes": 157437480,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 37.7,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2288,
+          "networkBytes": 161420210,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 38.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2294.8,
+          "networkBytes": 162967118,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 39.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2313.5,
+          "networkBytes": 167174222,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 40.9,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2316.3,
+          "networkBytes": 169464476,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 42,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2319.3,
+          "networkBytes": 172375408,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 43.1,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2327.9,
+          "networkBytes": 175666642,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 44.1,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2319.2,
+          "networkBytes": 177861835,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 45.3,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2304.7,
+          "networkBytes": 180979910,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 46.4,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2304,
+          "networkBytes": 183061170,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 47.4,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2325.7,
+          "networkBytes": 187916517,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 48.5,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2286.6,
+          "networkBytes": 188766730,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 49.6,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2290.6,
+          "networkBytes": 193131096,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 50.7,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2279.5,
+          "networkBytes": 194675647,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 51.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2278.2,
+          "networkBytes": 198936339,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 52.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2274,
+          "networkBytes": 201035958,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 54,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2294.7,
+          "networkBytes": 204154420,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 55.5,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2309.7,
+          "networkBytes": 207475675,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 56.6,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2321.8,
+          "networkBytes": 210337114,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 57.7,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2344.3,
+          "networkBytes": 214684904,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 58.7,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2345.8,
+          "networkBytes": 216361485,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 59.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2363.9,
+          "networkBytes": 220132560,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        },
+        {
+          "seconds": 60.8,
+          "playing": 25,
+          "opened": 25,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 2366.2,
+          "networkBytes": 222640333,
+          "serverActive": 25,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 25
+          }
+        }
+      ],
+      "startupSeconds": 12.594311608999996,
+      "elapsedSecondsExact": 60.844120612,
+      "opened": 25,
+      "failed": 0,
+      "browsers": 3,
+      "contexts": 25,
+      "playing": {
+        "min": 25,
+        "max": 25,
+        "mean": 25
+      },
+      "audience": {
+        "min": 25,
+        "max": 25,
+        "mean": 25
+      },
+      "uniqueIPs": {
+        "min": 1,
+        "max": 1,
+        "mean": 1
+      },
+      "videoSizes": {
+        "640x360": 25
+      },
+      "cpuPercentOfOneCore": 432.1,
+      "peakPssMiB": 2366.2,
+      "peakSumRssMiB": 5557.4,
+      "peakProcesses": 42,
+      "receivedBytes": 164863319,
+      "receivedMbps": 21.68,
+      "presentedFrames": 43743,
+      "droppedFrames": 1811,
+      "meanPresentedFpsPerRequestedPlayer": 28.757421134539513,
+      "mediaBytesOffered": 163593088,
+      "errors": [],
+      "startupPeakPssMiB": 1831,
+      "startupPeakSumRssMiB": 5063.3,
+      "capacityPassed": false,
+      "sessionCountPassed": true,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": true,
+        "capacityPassed": false,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": true,
+          "observationsAvailable": true,
+          "allPlayersOpened": true,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": true,
+          "meanPresentedFpsAtLeast28_5": true,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": 1,
+          "meanPresentedFpsPerRequestedPlayer": 28.757421134539513,
+          "droppedFrameFraction": 0.03975501602493744,
+          "fpsBasis": "frame totals and exact elapsed seconds"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      },
+      "serverActiveAfterStop": 0
+    },
+    {
+      "requested": 50,
+      "measurementCompleted": true,
+      "phase": "completed",
+      "seconds": 60.1,
+      "samples": 36,
+      "samplesDetail": [
+        {
+          "seconds": 1.9,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3650.4,
+          "networkBytes": 193800330,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 3.6,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3654.8,
+          "networkBytes": 204837196,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 5.1,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3681.4,
+          "networkBytes": 214180184,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 7.5,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3690.5,
+          "networkBytes": 223123076,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 10.7,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3700.5,
+          "networkBytes": 234664610,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 12.9,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3764.5,
+          "networkBytes": 255716808,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 14.9,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3814.1,
+          "networkBytes": 265112699,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 16.5,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3853.6,
+          "networkBytes": 277304638,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 18.1,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3903.8,
+          "networkBytes": 286724288,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 19.7,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3910.1,
+          "networkBytes": 290404420,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 21.3,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 3957.8,
+          "networkBytes": 300555407,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 22.8,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4017.1,
+          "networkBytes": 309242044,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 24,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4024.4,
+          "networkBytes": 319635099,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 25.7,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4070.7,
+          "networkBytes": 323820081,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 27.2,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4098.6,
+          "networkBytes": 334347812,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 29,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4139.3,
+          "networkBytes": 345718148,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 30.3,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4140.5,
+          "networkBytes": 354625724,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 32.1,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4156.2,
+          "networkBytes": 359773865,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 33.6,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4183.4,
+          "networkBytes": 369182015,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 35,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4193.9,
+          "networkBytes": 378063440,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 37,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4240.9,
+          "networkBytes": 387035114,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 38.7,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4252.5,
+          "networkBytes": 396936925,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 40.1,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4271.6,
+          "networkBytes": 404189893,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 41.7,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4275.6,
+          "networkBytes": 412488009,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 43.6,
+          "playing": 49,
+          "opened": 50,
+          "stalled": 1,
+          "failed": 0,
+          "pssMiB": 4278.6,
+          "networkBytes": 416015715,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 45.2,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4289.7,
+          "networkBytes": 432305041,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 46.4,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4318,
+          "networkBytes": 440802952,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 47.7,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4333.4,
+          "networkBytes": 449346139,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 49.9,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4305.6,
+          "networkBytes": 452330697,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 51.7,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4370.7,
+          "networkBytes": 468186685,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 53.3,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4377.2,
+          "networkBytes": 474938574,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 54.6,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4401.3,
+          "networkBytes": 483467280,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 55.9,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4440.2,
+          "networkBytes": 493112346,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 57.5,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4447.2,
+          "networkBytes": 496519830,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 58.8,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4490.3,
+          "networkBytes": 506100451,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        },
+        {
+          "seconds": 60.1,
+          "playing": 50,
+          "opened": 50,
+          "stalled": 0,
+          "failed": 0,
+          "pssMiB": 4540.4,
+          "networkBytes": 515394011,
+          "serverActive": 50,
+          "uniqueIPs": 1,
+          "videoSizes": {
+            "640x360": 50
+          }
+        }
+      ],
+      "startupSeconds": 31.985142467,
+      "opened": 50,
+      "failed": 0,
+      "browsers": 5,
+      "contexts": 50,
+      "lastObservedPlaying": 28,
+      "videoSizes": {
+        "640x360": 50
+      },
+      "startupPeakPssMiB": 3703.5,
+      "startupPeakSumRssMiB": 10008,
+      "startupReceivedBytes": 73938023,
+      "elapsedSecondsExact": 60.075599134000015,
+      "playing": {
+        "min": 49,
+        "max": 50,
+        "mean": 49.97222222222222
+      },
+      "audience": {
+        "min": 50,
+        "max": 50,
+        "mean": 50
+      },
+      "uniqueIPs": {
+        "min": 1,
+        "max": 1,
+        "mean": 1
+      },
+      "cpuPercentOfOneCore": 742.7,
+      "peakPssMiB": 4540.4,
+      "peakSumRssMiB": 10942.7,
+      "peakProcesses": 77,
+      "receivedBytes": 324745484,
+      "receivedMbps": 43.24,
+      "presentedFrames": 62864,
+      "droppedFrames": 26805,
+      "meanPresentedFpsPerRequestedPlayer": 20.928297314115966,
+      "mediaBytesOffered": 322215832,
+      "errors": [],
+      "capacityPassed": false,
+      "sessionCountPassed": true,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": true,
+        "capacityPassed": false,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": true,
+          "observationsAvailable": true,
+          "allPlayersOpened": true,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": true,
+          "meanPresentedFpsAtLeast28_5": false,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": 0.9994444444444445,
+          "meanPresentedFpsPerRequestedPlayer": 20.928297314115966,
+          "droppedFrameFraction": 0.29893274152717214,
+          "fpsBasis": "frame totals and exact elapsed seconds"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      },
+      "serverActiveAfterStop": 0
+    },
+    {
+      "requested": 100,
+      "measurementCompleted": false,
+      "phase": "startup",
+      "seconds": 0,
+      "samples": 0,
+      "samplesDetail": [],
+      "startupSeconds": 180.293514503,
+      "opened": 90,
+      "failed": 0,
+      "browsers": 10,
+      "contexts": 91,
+      "lastObservedPlaying": 61,
+      "videoSizes": {
+        "640x360": 88
+      },
+      "startupPeakPssMiB": 7766.2,
+      "startupPeakSumRssMiB": 19269,
+      "startupReceivedBytes": 961318086,
+      "failureReason": "Player startup exceeded 180 seconds",
+      "errors": [],
+      "uniqueIPs": {
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "audience": {
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "playing": {
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "presentedFrames": null,
+      "droppedFrames": null,
+      "meanPresentedFpsPerRequestedPlayer": null,
+      "capacityPassed": false,
+      "sessionCountPassed": false,
+      "quality": {
+        "scope": "aggregate playback observations only",
+        "applicable": true,
+        "capacityPassed": false,
+        "thresholds": {
+          "minimumMeanPlayingFraction": 0.99,
+          "minimumMeanPresentedFps": 28.5,
+          "maximumDroppedFrameFraction": 0.01
+        },
+        "checks": {
+          "measurementCompleted": false,
+          "observationsAvailable": false,
+          "allPlayersOpened": false,
+          "noFailedPlayers": true,
+          "meanPlayingAtLeast99Percent": false,
+          "meanPresentedFpsAtLeast28_5": false,
+          "droppedFramesAtMost1Percent": false
+        },
+        "measured": {
+          "meanPlayingFraction": null,
+          "meanPresentedFpsPerRequestedPlayer": null,
+          "droppedFrameFraction": null,
+          "fpsBasis": "unavailable"
+        },
+        "limitation": "Aggregate checks do not prove every session sustained 30 FPS, four-hour stability, capacity on another host, or a third-party audience count."
+      }
+    }
+  ],
+  "final": {
+    "enabled": true,
+    "running": false,
+    "operation": null,
+    "url": "http://127.0.0.1:45253/watch",
+    "target": 0,
+    "opened": 0,
+    "playing": 0,
+    "stalled": 0,
+    "failed": 0,
+    "browsers": 0,
+    "contexts": 0,
+    "networkBytes": 963252310,
+    "framesDecoded": 118402,
+    "framesDropped": 122532,
+    "sampledAt": "2026-12-27T13:42:14.187Z",
+    "errors": [],
+    "allowedOrigins": [
+      "http://127.0.0.1:45253"
+    ],
+    "videoSizes": {},
+    "proxyMode": "direct",
+    "assignedProxies": 0,
+    "durationSeconds": 182.892,
+    "serverActive": 0
+  },
+  "error": "Player startup exceeded 180 seconds",
+  "limitations": [
+    "Playback observations are not a third-party viewer count or proof of human attention.",
+    "Silent HLS with repeated content and discontinuities; chosen quality is recorded. No DRM, ads, remote RTT, audio decoding or proxy cost.",
+    "CPU 100% is one logical core. PSS apportions shared pages; summed RSS double counts them. One-second samples can miss brief peaks.",
+    "Presented frames are totalVideoFrames minus droppedVideoFrames, not total decoder work. Aggregate quality does not certify every session's FPS.",
+    "CDP encoded bytes cover completed responses, not TCP/TLS overhead or unfinished transfers.",
+    "A short local measurement and extrapolation do not prove 4-hour stability or capacity on another machine."
+  ],
+  "capacityPassed": false,
+  "capacityScope": "Aggregate quality for measured local playback stages, not a per-session or production capacity guarantee",
+  "sessionCountPassed": false,
+  "sessionCountScope": "Active-session counter returned by our owned fixture; no third-party audience counter is tested",
+  "frameMetric": "Presented/non-dropped frames: delta(totalVideoFrames - droppedVideoFrames); not total decoder work"
+}
